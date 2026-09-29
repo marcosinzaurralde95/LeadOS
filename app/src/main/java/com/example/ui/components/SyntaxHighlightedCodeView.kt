@@ -13,6 +13,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -21,6 +23,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.*
@@ -31,6 +34,8 @@ fun SyntaxHighlightedCodeView(
     language: String = "yaml",
     isEditable: Boolean = false,
     onCodeChange: (String) -> Unit = {},
+    enableVerticalScroll: Boolean = false,
+    maxHeight: Dp? = null,
     modifier: Modifier = Modifier
 ) {
     val clipboardManager = LocalClipboardManager.current
@@ -88,11 +93,17 @@ fun SyntaxHighlightedCodeView(
             val lines = code.lines()
             val lineNumbers = (1..lines.size).joinToString("\n")
 
-            Row(
-                modifier = Modifier
+            val contentModifier = if (maxHeight != null) {
+                Modifier
                     .fillMaxWidth()
-                    .padding(12.dp)
+                    .heightIn(max = maxHeight)
                     .verticalScroll(verticalScroll)
+            } else {
+                Modifier.fillMaxWidth()
+            }
+
+            Row(
+                modifier = contentModifier.padding(12.dp)
             ) {
                 // Line numbers
                 Text(
@@ -103,15 +114,18 @@ fun SyntaxHighlightedCodeView(
                         lineHeight = 18.sp,
                         color = Slate600
                     ),
-                    modifier = Modifier.padding(end = 12.dp)
-                )
-
-                Divider(
-                    color = Slate800,
                     modifier = Modifier
-                        .height(IntrinsicSize.Min)
-                        .width(1.dp)
-                        .padding(end = 12.dp)
+                        .drawBehind {
+                            val strokeWidth = 1.dp.toPx()
+                            val x = size.width + 6.dp.toPx()
+                            drawLine(
+                                color = Slate800,
+                                start = Offset(x, 0f),
+                                end = Offset(x, size.height),
+                                strokeWidth = strokeWidth
+                            )
+                        }
+                        .padding(end = 14.dp)
                 )
 
                 if (isEditable) {

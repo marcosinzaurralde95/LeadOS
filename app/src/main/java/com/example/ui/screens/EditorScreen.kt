@@ -122,7 +122,9 @@ fun EditorScreen(
         when (editorMode) {
             EditorMode.VISUAL_FORM -> {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                     contentPadding = PaddingValues(bottom = 32.dp)
                 ) {
@@ -505,7 +507,9 @@ fun EditorScreen(
 
             EditorMode.YAML_CODE, EditorMode.JSON_CODE -> {
                 Column(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     SyntaxHighlightedCodeView(
