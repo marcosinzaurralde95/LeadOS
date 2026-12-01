@@ -21,9 +21,28 @@ enum class ProjectType(val displayName: String, val description: String) {
 }
 
 @Serializable
+enum class ProjectStatus(val displayName: String) {
+    PLANNING("Planning"),
+    IN_PROGRESS("In Progress"),
+    COMPLETED("Completed"),
+    ON_HOLD("On Hold");
+
+    companion object {
+        fun fromValue(value: String): ProjectStatus {
+            return entries.find {
+                it.displayName.equals(value.trim(), ignoreCase = true) ||
+                    it.name.equals(value.trim(), ignoreCase = true)
+            } ?: IN_PROGRESS
+        }
+    }
+}
+
+@Serializable
 data class ProjectInfo(
     val name: String,
-    val type: String
+    val type: String,
+    val description: String = "",
+    val status: String = ProjectStatus.IN_PROGRESS.displayName
 )
 
 @Serializable
@@ -76,6 +95,8 @@ data class ProjectNode(
     val kind: String = "Project",
     val name: String,
     val type: String,
+    val description: String = "",
+    val status: String = ProjectStatus.IN_PROGRESS.displayName,
     val stack: TechStack,
     val modules: List<ModuleNode>,
     val outputs: ProjectOutputs

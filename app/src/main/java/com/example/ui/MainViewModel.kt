@@ -121,8 +121,38 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         repository.saveBlueprint(bp)
     }
 
+    fun saveProjectDetails(
+        name: String,
+        description: String,
+        status: String = currentBlueprint.value.project.status
+    ) {
+        val trimmedName = name.trim()
+        val trimmedDescription = description.trim()
+        val updated = currentBlueprint.value.copy(
+            project = currentBlueprint.value.project.copy(
+                name = trimmedName,
+                description = trimmedDescription,
+                status = status
+            )
+        )
+        repository.saveBlueprint(updated)
+        recomputeAll(updated)
+        _codeEditorContent.value = when (_editorMode.value) {
+            EditorMode.YAML_CODE -> BlueprintSerializer.toYaml(updated)
+            EditorMode.JSON_CODE -> BlueprintSerializer.toJson(updated)
+            EditorMode.VISUAL_FORM -> ""
+        }
+    }
+
     fun deleteSavedBlueprint(name: String) {
         repository.deleteBlueprint(name)
+        val active = currentBlueprint.value
+        recomputeAll(active)
+        _codeEditorContent.value = when (_editorMode.value) {
+            EditorMode.YAML_CODE -> BlueprintSerializer.toYaml(active)
+            EditorMode.JSON_CODE -> BlueprintSerializer.toJson(active)
+            EditorMode.VISUAL_FORM -> ""
+        }
     }
 
     fun loadBlueprint(blueprint: ProjectBlueprint) {

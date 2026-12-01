@@ -24,6 +24,8 @@ object BlueprintPlanner {
             kind = "Project",
             name = blueprint.project.name,
             type = blueprint.project.type,
+            description = blueprint.project.description,
+            status = blueprint.project.status,
             stack = blueprint.stack,
             modules = modules,
             outputs = blueprint.outputs

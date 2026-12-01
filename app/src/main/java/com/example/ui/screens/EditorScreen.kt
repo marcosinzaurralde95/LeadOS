@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.example.model.ProjectBlueprint
 import com.example.model.ProjectInfo
 import com.example.model.ProjectOutputs
+import com.example.model.ProjectStatus
 import com.example.model.ProjectType
 import com.example.model.TechStack
 import com.example.model.ValidationResult
@@ -167,6 +168,27 @@ fun EditorScreen(
                                     modifier = Modifier.fillMaxWidth()
                                 )
 
+                                OutlinedTextField(
+                                    value = blueprint.project.description,
+                                    onValueChange = { newDesc ->
+                                        viewModel.updateBlueprint(
+                                            blueprint.copy(
+                                                project = blueprint.project.copy(description = newDesc)
+                                            )
+                                        )
+                                    },
+                                    label = { Text("Project Description") },
+                                    minLines = 2,
+                                    maxLines = 4,
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = CyanBright,
+                                        unfocusedBorderColor = Slate700,
+                                        focusedTextColor = Color.White,
+                                        unfocusedTextColor = Color.White
+                                    ),
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+
                                 Text(
                                     text = "Project Type",
                                     style = MaterialTheme.typography.labelMedium,
@@ -192,6 +214,38 @@ fun EditorScreen(
                                             colors = FilterChipDefaults.filterChipColors(
                                                 selectedContainerColor = ElectricViolet,
                                                 selectedLabelColor = Color.White,
+                                                containerColor = Slate850,
+                                                labelColor = Slate400
+                                            )
+                                        )
+                                    }
+                                }
+
+                                Text(
+                                    text = "Project Status",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = Slate400
+                                )
+
+                                LazyRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    items(ProjectStatus.entries) { pStatus ->
+                                        val isSelected = ProjectStatus.fromValue(blueprint.project.status) == pStatus
+                                        FilterChip(
+                                            selected = isSelected,
+                                            onClick = {
+                                                viewModel.updateBlueprint(
+                                                    blueprint.copy(
+                                                        project = blueprint.project.copy(status = pStatus.displayName)
+                                                    )
+                                                )
+                                            },
+                                            label = { Text(pStatus.displayName, fontSize = 12.sp) },
+                                            colors = FilterChipDefaults.filterChipColors(
+                                                selectedContainerColor = CyanBright,
+                                                selectedLabelColor = Slate950,
                                                 containerColor = Slate850,
                                                 labelColor = Slate400
                                             )

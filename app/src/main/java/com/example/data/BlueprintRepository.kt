@@ -55,6 +55,7 @@ class BlueprintRepository(context: Context) {
         if (savedListJson != null) {
             try {
                 val list = json.decodeFromString<List<ProjectBlueprint>>(savedListJson)
+                    .distinctBy { it.project.name }
                 _savedBlueprints.value = list
             } catch (_: Exception) {
                 _savedBlueprints.value = SampleBlueprints.ALL_TEMPLATES
@@ -97,6 +98,9 @@ class BlueprintRepository(context: Context) {
         currentList.removeAll { it.project.name == name }
         _savedBlueprints.value = currentList
         prefs.edit().putString("saved_blueprints", json.encodeToString(currentList)).apply()
+        if (_currentBlueprint.value.project.name == name && currentList.isNotEmpty()) {
+            setBlueprint(currentList.first())
+        }
     }
 
     fun recordGeneration(record: GenerationRecord) {

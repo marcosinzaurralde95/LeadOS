@@ -1,4 +1,15 @@
 <resources>
     <string name="app_name">LeadOS</string>
     <string name="tagline">Declarative Factory for AI Software Engineering</string>
+    <string name="project_form_title">Project Details</string>
+    <string name="project_name_label">Project Name</string>
+    <string name="project_name_hint">e.g. LeadOS_Core (letters, numbers, -, _)</string>
+    <string name="project_name_error_empty">Project name is required.</string>
+    <string name="project_name_error_pattern">Only letters, numbers, dashes (-), and underscores (_) are allowed.</string>
+    <string name="project_description_label">Project Description</string>
+    <string name="project_description_hint">Describe your software project, architecture, or goals...</string>
+    <string name="project_status_label">Project Status</string>
+    <string name="save_project_action">Save Project</string>
+    <string name="reset_project_action">Reset</string>
+    <string name="saved_projects_title">Saved Local Projects</string>
 </resources>

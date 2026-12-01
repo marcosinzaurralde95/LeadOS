@@ -3,13 +3,19 @@ package com.example.data
 import com.example.model.ProjectBlueprint
 import com.example.model.ProjectInfo
 import com.example.model.ProjectOutputs
+import com.example.model.ProjectStatus
 import com.example.model.TechStack
 
 object SampleBlueprints {
 
     val LEAD_OS_DEFAULT = ProjectBlueprint(
         apiVersion = "factory.leados.dev/v1",
-        project = ProjectInfo(name = "LeadOS", type = "saas"),
+        project = ProjectInfo(
+            name = "LeadOS",
+            type = "saas",
+            description = "Declarative software blueprint compiled for AI-assisted engineering.",
+            status = ProjectStatus.IN_PROGRESS.displayName
+        ),
         stack = TechStack(
             frontend = "nextjs",
             backend = "nextjs",
@@ -25,7 +31,12 @@ object SampleBlueprints {
 
     val AGENT_SWARM = ProjectBlueprint(
         apiVersion = "factory.leados.dev/v1",
-        project = ProjectInfo(name = "AgentSwarm", type = "agent"),
+        project = ProjectInfo(
+            name = "AgentSwarm",
+            type = "agent",
+            description = "Multi-agent orchestration platform with vector memory and tool execution.",
+            status = ProjectStatus.IN_PROGRESS.displayName
+        ),
         stack = TechStack(
             frontend = "react",
             backend = "fastapi",
@@ -41,7 +52,12 @@ object SampleBlueprints {
 
     val API_GATEWAY = ProjectBlueprint(
         apiVersion = "factory.leados.dev/v1",
-        project = ProjectInfo(name = "NexusGateway", type = "api"),
+        project = ProjectInfo(
+            name = "NexusGateway",
+            type = "api",
+            description = "High-throughput API gateway with rate limiting, Redis caching, and audit logging.",
+            status = ProjectStatus.COMPLETED.displayName
+        ),
         stack = TechStack(
             frontend = "dashboard-vite",
             backend = "go-fiber",
@@ -57,7 +73,12 @@ object SampleBlueprints {
 
     val AUTOMATION_PIPELINE = ProjectBlueprint(
         apiVersion = "factory.leados.dev/v1",
-        project = ProjectInfo(name = "DataPulse", type = "automation"),
+        project = ProjectInfo(
+            name = "DataPulse",
+            type = "automation",
+            description = "Event-driven data ingestion, enrichment, and webhook dispatch pipeline.",
+            status = ProjectStatus.PLANNING.displayName
+        ),
         stack = TechStack(
             frontend = "sveltekit",
             backend = "python-temporal",
@@ -73,7 +94,12 @@ object SampleBlueprints {
 
     val MOBILE_SDK = ProjectBlueprint(
         apiVersion = "factory.leados.dev/v1",
-        project = ProjectInfo(name = "LeadCoreSDK", type = "library"),
+        project = ProjectInfo(
+            name = "LeadCoreSDK",
+            type = "library",
+            description = "Cross-platform mobile SDK with offline storage and background sync.",
+            status = ProjectStatus.COMPLETED.displayName
+        ),
         stack = TechStack(
             frontend = "compose-multiplatform",
             backend = "kotlin-ktor",

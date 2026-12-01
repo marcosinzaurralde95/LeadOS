@@ -3,6 +3,7 @@ package com.example.engine
 import com.example.model.ProjectBlueprint
 import com.example.model.ProjectInfo
 import com.example.model.ProjectOutputs
+import com.example.model.ProjectStatus
 import com.example.model.TechStack
 import kotlinx.serialization.json.Json
 
@@ -29,6 +30,11 @@ object BlueprintSerializer {
         sb.appendLine("project:")
         sb.appendLine("  name: ${blueprint.project.name}")
         sb.appendLine("  type: ${blueprint.project.type}")
+        sb.appendLine("  status: \"${blueprint.project.status}\"")
+        if (blueprint.project.description.isNotBlank()) {
+            val escaped = blueprint.project.description.replace("\"", "\\\"")
+            sb.appendLine("  description: \"$escaped\"")
+        }
         sb.appendLine()
         sb.appendLine("stack:")
         sb.appendLine("  frontend: ${blueprint.stack.frontend}")
@@ -55,6 +61,8 @@ object BlueprintSerializer {
         var apiVersion = "factory.leados.dev/v1"
         var projectName = "LeadOS"
         var projectType = "saas"
+        var projectDescription = ""
+        var projectStatus = ProjectStatus.IN_PROGRESS.displayName
         var frontend = "nextjs"
         var backend = "nextjs"
         var database = "supabase"
@@ -100,6 +108,8 @@ object BlueprintSerializer {
                 "project" -> {
                     if (line.startsWith("name:")) projectName = line.substringAfter("name:").trim().trim('"', '\'')
                     if (line.startsWith("type:")) projectType = line.substringAfter("type:").trim().trim('"', '\'')
+                    if (line.startsWith("status:")) projectStatus = ProjectStatus.fromValue(line.substringAfter("status:").trim().trim('"', '\'')).displayName
+                    if (line.startsWith("description:")) projectDescription = line.substringAfter("description:").trim().trim('"', '\'').replace("\\\"", "\"")
                 }
                 "stack" -> {
                     if (line.startsWith("frontend:")) frontend = line.substringAfter("frontend:").trim().trim('"', '\'')
@@ -125,7 +135,12 @@ object BlueprintSerializer {
 
         return ProjectBlueprint(
             apiVersion = apiVersion,
-            project = ProjectInfo(name = projectName, type = projectType),
+            project = ProjectInfo(
+                name = projectName,
+                type = projectType,
+                description = projectDescription,
+                status = projectStatus
+            ),
             stack = TechStack(
                 frontend = frontend,
                 backend = backend,
